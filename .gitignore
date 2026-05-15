@@ -1,0 +1,45 @@
+# 本地工具与工作流状态
+.superpowers/
+
+# Python 缓存与构建产物
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 私密环境变量与密钥
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+
+# 本地配置与认证文件
+config/*.json
+config/*.toml
+!config/*.example.json
+!config/*.example.toml
+
+# 会话记忆与用户画像
+session_memory/
+memory/
+memories/
+learner_profile.json
+
+# 日志与临时文件
+*.log
+logs/
+tmp/
+temp/

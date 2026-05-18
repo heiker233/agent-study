@@ -1,5 +1,6 @@
 # 本地工具与工作流状态
 .superpowers/
+.claude/
 
 # Python 缓存与构建产物
 __pycache__/

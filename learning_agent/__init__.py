@@ -1,40 +1,45 @@
-from .agent import build_agent
-from .chat import run_learning_turn
+from .agent import build_quiz_agent, invoke_for_json, invoke_for_text, stream_agent_reply
 from .config import AppConfig, load_app_config, save_app_config, update_app_config
-from .context import (
-    ContextSummaryState,
-    SessionContext,
-    build_context_messages,
-    context_summary_path,
-    context_usage_ratio,
-    estimate_tokens,
-    get_model_context_tokens,
-    read_context_summary,
-    read_context_summary_state,
-    select_messages_to_compress,
-    should_compress_context,
-    write_context_summary,
+from .deficiency_tracker import (
+    compute_deficiencies,
+    get_weak_tags,
+    suggest_difficulty,
+    update_notebook_deficiencies,
 )
-from .intent import classify_intent, infer_topic
-from .memory import (
-    append_unique,
-    load_learner_state,
-    save_learner_state,
-    trim_learner_state,
-    update_learning_state,
+from .error_notebook import (
+    add_attempt,
+    get_current_difficulty,
+    get_done_ids,
+    get_incorrect_attempts,
+    load_notebook,
+    mark_question_done,
+    save_notebook,
 )
-from .models import (
-    MAX_KNOWN_POINTS,
-    MAX_LEARNING_GOALS,
-    MAX_PREFERENCES,
-    MAX_PROFILE_SUMMARY_CHARS,
-    MAX_RECENT_INTENTS,
-    MAX_WEAK_POINTS,
-    LearnerState,
-    TeachingStrategy,
+from .quiz_flow import (
+    build_chat_prompt,
+    evaluate_algorithm_answer,
+    evaluate_multiple_choice_answer,
+    evaluate_true_false_answer,
+    format_feedback,
+    format_question_display,
+    generate_question,
+    record_attempt,
 )
-from .prompts import SYSTEM_PROMPT, build_learning_context
-from .profile_update import PROFILE_UPDATE_SYSTEM_PROMPT, update_learning_state_with_llm
+from .quiz_models import (
+    DIFFICULTY_LEVELS,
+    QUESTION_TYPE_LABELS,
+    RECOMMENDED_TOPICS,
+    AttemptRecord,
+    DeficiencyRecord,
+    QuestionType,
+    QuizState,
+    QuizStats,
+)
+from .quiz_prompts import (
+    build_evaluate_prompt,
+    build_generate_prompt,
+    build_quiz_system_prompt,
+)
 from .session import (
     SessionSummary,
     append_session_log,
@@ -44,20 +49,4 @@ from .session import (
     read_session_messages,
     session_title_from_messages,
 )
-from .strategy import choose_teaching_strategy
-from .streaming import StreamingTurnResult, stream_learning_turn
-from .streaming import (
-    compress_session_context_if_needed,
-    prepare_learning_turn,
-    stream_learning_reply,
-    summarize_session_context,
-)
-from .ui import (
-    apply_profile_form_data,
-    format_session_summary,
-    humanize_chat_error,
-    label_to_level,
-    level_to_label,
-    profile_state_to_form_data,
-    split_profile_lines,
-)
+from .streaming import extract_stream_chunk_text
